@@ -10,7 +10,6 @@
   ansible.builtin.file:
     path: "{{ nfs_mount_point }}"
     state: directory
-    mode: "0755"
 
 - name: Pripojeni vzdaleneho NFS adresare
   ansible.posix.mount:
