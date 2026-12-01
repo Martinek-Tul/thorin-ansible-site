@@ -1,0 +1,38 @@
+---
+# tasks file for roles/nfs_server
+
+- name: Instalace balicku NFS serveru
+  ansible.builtin.dnf:
+    name: nfs-utils
+    state: present
+
+- name: Vytvoreni adresare pro export
+  ansible.builtin.file:
+    path: "{{ nfs_export_path }}"
+    state: directory
+    owner: "{{ nfs_export_uid }}"
+    group: "{{ nfs_export_gid }}"
+    mode: "{{ nfs_export_mode }}"
+
+- name: Konfigurace exportu
+  ansible.builtin.copy:
+    dest: /etc/exports.d/ansible.exports
+    content: "{{ nfs_export_path }} {{ nfs_export_clients }}({{ nfs_export_options }})\n"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reexportovat NFS
+
+- name: Povoleni sluzby NFS na firewallu
+  ansible.posix.firewalld:
+    service: nfs
+    zone: "{{ nfs_firewall_zone }}"
+    permanent: true
+    immediate: true
+    state: enabled
+
+- name: Spusteni a povoleni sluzby nfs-server po startu
+  ansible.builtin.service:
+    name: nfs-server
+    state: started
+    enabled: true

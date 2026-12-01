@@ -1,0 +1,6 @@
+---
+# defaults file for roles/nfs_client
+
+nfs_mount_point: "/mnt/nfs_remote"
+nfs_mount_opts: "rw,_netdev,nfsvers=4"
+nfs_remote_path: "/srv/nfs/sdileni"

@@ -1,0 +1,10 @@
+---
+# defaults file for roles/nfs_server
+
+nfs_export_path: "/srv/nfs/share"
+nfs_export_clients: "*"
+nfs_export_options: "rw,sync,no_subtree_check"
+nfs_firewall_zone: "home"
+nfs_export_uid: 1000
+nfs_export_gid: 1000
+nfs_export_mode: "0755"

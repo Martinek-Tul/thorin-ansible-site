@@ -1,0 +1,6 @@
+---
+# handlers file for roles/nfs_server
+
+- name: Reexportovat NFS
+  ansible.builtin.command: exportfs -ra
+  changed_when: true

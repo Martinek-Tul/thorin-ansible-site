@@ -1,0 +1,21 @@
+---
+# tasks file for roles/nfs_client
+
+- name: Instalace klientskych balicku NFS
+  ansible.builtin.dnf:
+    name: nfs-utils
+    state: present
+
+- name: Vytvoreni mount bodu
+  ansible.builtin.file:
+    path: "{{ nfs_mount_point }}"
+    state: directory
+    mode: "0755"
+
+- name: Pripojeni vzdaleneho NFS adresare
+  ansible.posix.mount:
+    src: "{{ nfs_remote_server }}:{{ nfs_remote_path }}"
+    path: "{{ nfs_mount_point }}"
+    fstype: nfs
+    opts: "{{ nfs_mount_opts }}"
+    state: mounted

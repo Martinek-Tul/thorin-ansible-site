@@ -1,0 +1,7 @@
+---
+- name: Instalace a konfigurace NFS serveru
+  hosts: servers
+  become: true
+
+  roles:
+    - nfs_server
