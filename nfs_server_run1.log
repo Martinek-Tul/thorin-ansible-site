@@ -1,9 +1,0 @@
-
-PLAY [Instalace a konfigurace NFS serveru] *************************************
-
-TASK [Gathering Facts] *********************************************************
-fatal: [thorin]: UNREACHABLE! => {"changed": false, "msg": "mkdir: cannot create directory ‘/home/favuser/.ansible/tmp/ansible-tmp-1796119589.8703923-19083-100163053596620’: No space left on device\n", "unreachable": true}
-
-PLAY RECAP *********************************************************************
-thorin                     : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
-
