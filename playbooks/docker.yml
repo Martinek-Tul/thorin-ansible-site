@@ -1,0 +1,23 @@
+- name: Instalace Docker Enginu a testovaci beh konteineru
+  hosts: thorin
+  become: true
+  roles:
+    - docker
+  tasks:
+    - name: Otevreni firewall portu pro hello konteiner
+      ansible.posix.firewalld:
+        port: "{{ docker_hello_host_port }}/tcp"
+        zone: "{{ docker_firewall_zone }}"
+        permanent: true
+        immediate: true
+        state: enabled
+
+    - name: Spusteni hello konteineru
+      community.docker.docker_container:
+          name: hello
+          image: "{{ docker_hello_image }}"
+          state: started
+          restart_policy: unless-stopped
+          published_ports:
+            - "{{ docker_hello_host_port }}:{{ docker_hello_container_port }}"
+            - "[::]:{{ docker_hello_host_port }}:{{ docker_hello_container_port }}"

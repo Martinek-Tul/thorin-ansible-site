@@ -1,0 +1,34 @@
+---
+# tasks file for roles/docker
+
+- name: Odstraneni konfliktnich balicku
+  ansible.builtin.dnf:
+    name: "{{ docker_conflicting_packages }}"
+    state: absent
+
+- name: Pridani Docker CE repozitare
+  ansible.builtin.yum_repository:
+    name: "{{ docker_repo_name }}"
+    description: Docker CE Stable
+    baseurl: "{{ docker_repo_baseurl }}"
+    gpgcheck: true
+    gpgkey: "{{ docker_repo_gpgkey }}"
+    enabled: true
+
+- name: Instalace balicku Docker Enginu
+  ansible.builtin.dnf:
+    name: "{{ docker_packages }}"
+    state: present
+
+- name: Povoleni a start Docker service
+  ansible.builtin.systemd:
+    name: docker
+    enabled: "{{ docker_service_enabled }}"
+    state: "{{ docker_service_state }}"
+
+- name: Pridani uzivatelu do docker group
+  ansible.builtin.user:
+    name: "{{ item }}"
+    groups: docker
+    append: true
+  loop: "{{ docker_users }}"

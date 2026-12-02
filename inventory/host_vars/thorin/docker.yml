@@ -1,0 +1,6 @@
+docker_users:
+ - favuser
+docker_hello_image: nginxdemos/hello
+docker_hello_host_port: 8080
+docker_hello_container_port: 80
+docker_firewall_zone: home
